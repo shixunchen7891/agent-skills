@@ -1,0 +1,29 @@
+name: recover_undelivered_digital_purchase
+title: Recover an Undelivered Digital Purchase
+description: Recover a paid digital purchase that never arrived by labelling every identifier from its document, drafting paste-ready complaint copy and escalating on the exact transaction.
+category: Finance
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:f572beb5-3932-4597-803e-a8fbc0d32b17
+  - message:7915d579-a3dd-44f0-ab36-d9da99a40d2c
+  - message:f06d559f-008c-4408-b3bf-c9fe839f4bb0
+  - message:85545416-2796-4dc2-87c5-a2e6698ce318
+  - message:a61bc24b-dbbe-4516-848e-d6972bc06a8a
+  - message:964c72e7-c4c7-4c95-b253-f256a536f707
+  - message:assistant-msg-01a27ee5-542b-7332-a0b7-be887ffb071c
+  - message:ba251090-2362-4b6b-ad1e-1cc28a83fffc
+  - message:4bea7e0e-2017-45b7-811d-1396fa00ccbc
+  - message:3a6302e0-3a78-4867-8612-a62ce05af2ce
+  - message:assistant-msg-01a27f21-5b55-71c3-b6f8-10d26eb40865
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next undelivered digital purchase tasks in the window, at least four in five label identifiers from documents, draft short paste-ready copy in the user-chosen channel, and file or check the dispute against the exact transaction amount with a dated follow-up
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-16 the user asked about delivery time from an order lookup link (message:f572beb5-3932-4597-803e-a8fbc0d32b17), then reported a deleted order (message:7915d579-a3dd-44f0-ab36-d9da99a40d2c) and a deleted payment bill with only long numbers to work from (message:f06d559f-008c-4408-b3bf-c9fe839f4bb0, message:85545416-2796-4dc2-87c5-a2e6698ce318). The assistant first labelled one number as the payment transaction number and only corrected it when a stamped statement screenshot showed the real labels and a personal payee (message:964c72e7-c4c7-4c95-b253-f256a536f707, message:assistant-msg-01a27ee5-542b-7332-a0b7-be887ffb071c). It led with a phone route before the user asked for a no phone route (message:a61bc24b-dbbe-4516-848e-d6972bc06a8a), kept checking the mailbox after the user said to hurry and stop looking for mail (message:ba251090-2362-4b6b-ad1e-1cc28a83fffc), and gave a long draft before the user asked for 100 characters or fewer (message:4bea7e0e-2017-45b7-811d-1396fa00ccbc). The appeal was then filed through a tiny extra payment bill, so the accepted complaint carried the wrong amount and a second correct filing was needed (message:3a6302e0-3a78-4867-8612-a62ce05af2ce, message:assistant-msg-01a27f21-5b55-71c3-b6f8-10d26eb40865). Skill search found no consumer dispute or undelivered goods skill, only merchant side store operations and marketplace selling. This new skill labels identifiers from documents, separates receipt from delivery and personal payee from merchant, uses the receipt support contact, drafts short text first copy, forbids extra payments to reopen an appeal, checks the exact transaction amount on acceptance, and sets a dated follow-up.'
+  review_after: 2027-01-17T09:26:00+00:00
+  reviewed_at: 2026-12-17T09:26:00+00:00
+  run_id: sirun_2026-12-17_recover_undelivered_digital_purchase
