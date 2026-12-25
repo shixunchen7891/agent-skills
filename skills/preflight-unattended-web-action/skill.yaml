@@ -1,0 +1,23 @@
+name: preflight_unattended_web_action
+title: Preflight an Unattended Scheduled Web Action
+description: Verify site approval, login and session persistence in the scheduled context before promising a timed web action will run while the user is away.
+category: Personal planning
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:b2a24259-7d2c-47a4-8289-27ff9f5d6658
+  - message:assistant-msg-01a2744b-2b11-77a5-bd44-299ee8a44c74
+  - message:45e8ee40-1551-4bba-a850-76ac9c7b53a3
+  - message:assistant-msg-01a274f4-cd17-71b3-9fb0-244ebbad8bfd
+  - cron:telegram-ppurestore-daily-checkin:6f8ac5c0-ddc5-44a8-82a7-ec4af31faafe
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next unattended timed web actions in the window, every run either completes at the promised time or was flagged before the user went away as blocked on a named approval or login step, and no scarce or first-come action is promised on the strength of a later backup run
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-14 the assistant already knew a midnight web check-in could stop on a site approval card and offered an evening backup as cover (message:assistant-msg-01a2744b-2b11-77a5-bd44-299ee8a44c74). The user then tightened the job to exactly 00:00 to grab a scarce quota first (message:45e8ee40-1551-4bba-a850-76ac9c7b53a3) and the assistant promised the timed run with the same evening backup (message:assistant-msg-01a274f4-cd17-71b3-9fb0-244ebbad8bfd). The 2026-12-15 00:00 run failed paused on a site action only the user could take, so the backup could not recover the scarce slot. Skill search found no skill covering approval and session preflight for scheduled web work, and connector search found no Telegram connector. This one new skill requires a dry run in the scheduled context while the user is still reachable, treats a later backup as no substitute for a scarce timed action, and forbids promising the deadline until the approval path is proven. No other change is made: the residential draw failures are already covered by the parallel batch update to residential_ip_draw_pin reviewed on 2026-12-13, the login rate limit handling followed verify_phone_code_login, and the five active learned skills do not overlap enough to merge.'
+  review_after: 2027-01-14T05:54:00+00:00
+  reviewed_at: 2026-12-15T05:54:00+00:00
+  run_id: sirun_2026-12-15_preflight_unattended_web_action
