@@ -1,0 +1,24 @@
+name: verify_free_tier_before_signup
+title: Verify a Free Tier Before Signup
+description: Verify the usable credit, eligibility gates, control method and live account state of a free tier, trial or promotional cloud offer before recommending signup or promising the resource.
+category: Work and knowledge
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:386ef667-eed0-4821-af40-04e5dac7e110
+  - message:assistant-msg-01a2795b-6126-7da8-b324-85d4c6098938
+  - message:a99c3c0a-4254-4f1e-a026-9514fee3d246
+  - message:675a430f-cca6-4242-958e-f7a774860ab3
+  - message:assistant-msg-01a27993-c489-7954-b3e4-157479fc7295
+  - message:assistant-msg-2154480b-e2a7-30da-b0e1-aa7117fa1014
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the next free tier or promotional resource tasks in the window, at least four in five recommendations state the claimable credit, card and tier or waitlist gates, and control method before signup, and no waitlist or account creation is reported as a working resource
+    window_days: 30
+  needs_review: false
+  rationale: 'On 2026-12-15 the user asked for a free virtual machine Muse could control rather than a computer for the user (message:386ef667-eed0-4821-af40-04e5dac7e110). The assistant recommended a provider as first choice with a headline credit, no card and a Windows sandbox and converted the full headline into hundreds of usable hours (message:assistant-msg-01a2795b-6126-7da8-b324-85d4c6098938). Signup later showed only part of the credit was claimable without a card and Windows was gated by tier and region, and the ranking had to be rebuilt around API, SSH and CLI control after the user repeated that Muse must control it and that it must be Windows (message:a99c3c0a-4254-4f1e-a026-9514fee3d246, message:675a430f-cca6-4242-958e-f7a774860ab3, message:assistant-msg-01a27993-c489-7954-b3e4-157479fc7295). The same day a promoted free GPU notebook turned out to be login and waitlist only with no notebook or GPU available (message:assistant-msg-2154480b-e2a7-30da-b0e1-aa7117fa1014). Skill search found no free tier eligibility skill and verify_earning_task_before_starting covers bounty submission and payout rather than provider gates. This new skill requires splitting claimable from card unlocked credit, checking tier, region, feature, waitlist and session gates before ranking, ranking agent controlled resources by API, SSH or CLI, and proving the live account state before calling a resource claimed.'
+  review_after: 2027-01-15T06:06:00+00:00
+  reviewed_at: 2026-12-16T06:06:00+00:00
+  run_id: sirun_2026-12-16_verify_free_tier_before_signup
